@@ -1424,7 +1424,7 @@ static void UpdateAnimSpeed(void* player) {
     }
 }
 
-static DWORD WINAPI CheatThread(LPVOID) {
+static DWORD WINAPI SimulationSyncThread(LPVOID) {
     bool prevSpeedEnabled = g_SpeedModEnabled;
 
     while (true) {
@@ -1569,7 +1569,7 @@ static DWORD WINAPI InitThread(LPVOID) {
     }
 
     // Launch background thread for animation speed, weight, and immortality synchronization
-    CreateThread(nullptr, 0, CheatThread, nullptr, 0, nullptr);
+    CreateThread(nullptr, 0, SimulationSyncThread, nullptr, 0, nullptr);
     return 0;
 }
 
